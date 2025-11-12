@@ -1,9 +1,15 @@
 import { Module } from '@nestjs/common';
-import { AuthService } from './auth.service';
+import { UserMongoModule } from '@shared/index';
 import { AuthController } from './auth.controller';
+import { AuthService } from './auth.service';
+import { AuthFactoryService } from './factory';
 
 @Module({
+  imports: [UserMongoModule],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [
+    AuthService,AuthFactoryService
+    // { provide: APP_FILTER, useClass: HttpExceptionFilter },
+  ],
 })
 export class AuthModule {}

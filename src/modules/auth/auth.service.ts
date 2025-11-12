@@ -1,26 +1,22 @@
+import { CustomerRepository } from '@models/index';
 import { Injectable } from '@nestjs/common';
-import { CreateAuthDto } from './dto/create-auth.dto';
-import { UpdateAuthDto } from './dto/update-auth.dto';
+import { ConfigService } from '@nestjs/config';
+import { Customer } from './entities/auth.entity';
 
 @Injectable()
 export class AuthService {
-  create(createAuthDto: CreateAuthDto) {
-    return 'This action adds a new auth';
-  }
-
-  findAll() {
-    return `This action returns all auth`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
-  }
-
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly customerRepository: CustomerRepository,
+  ) {}
+  async register(customer: Customer) {
+    const customerExist = await this.customerRepository.getOne({email:customer.email});
+    if (customerExist) {
+      throw new Error('Customer already exists');
+    };
+    const createdCustomer = await this.customerRepository.create(customer);
+    const {password, otp, otpExpiry, ...customerObj} = JSON.parse(JSON.stringify(createdCustomer));
+    
+    return customerObj as Customer;
   }
 }

@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './modules/auth/auth.module';
+import { BrandModule } from './modules/brand/brand.module';
+import { CategoryModule } from './modules/category/category.module';
 import { ProductModule } from './modules/product/product.module';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import devConfig from './config/env/dev.config';
-import { MongooseModule } from '@nestjs/mongoose';
+import devConfig from '@config/env/dev.config';
 
 @Module({
   imports: [
@@ -21,6 +23,8 @@ import { MongooseModule } from '@nestjs/mongoose';
     }),
     AuthModule,
     ProductModule,
+    CategoryModule,
+    BrandModule,
   ],
   controllers: [AppController],
   providers: [AppService],
