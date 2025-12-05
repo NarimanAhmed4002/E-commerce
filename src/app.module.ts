@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { BrandModule } from './modules/brand/brand.module';
 import { CategoryModule } from './modules/category/category.module';
 import { ProductModule } from './modules/product/product.module';
+import { CustomerModule } from './modules/customer/customer.module';
 import devConfig from '@config/env/dev.config';
 
 @Module({
@@ -25,6 +26,7 @@ import devConfig from '@config/env/dev.config';
     ProductModule,
     CategoryModule,
     BrandModule,
+    CustomerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

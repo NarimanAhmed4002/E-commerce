@@ -1,15 +1,41 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Roles, User } from '@common/decorators';
+import { AuthGuard, RolesGuard } from '@common/guards';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
+import { CategoryFactoryService } from './factory';
+import { Auth } from '@common/decorators';
 
 @Controller('category')
+@Auth(['Admin'])
 export class CategoryController {
-  constructor(private readonly categoryService: CategoryService) {}
+  constructor(
+    private readonly categoryService: CategoryService,
+    private readonly categoryFactoryService: CategoryFactoryService,
+  ) {}
 
   @Post()
-  create(@Body() createCategoryDto: CreateCategoryDto) {
-    return this.categoryService.create(createCategoryDto);
+  async create(@Body() createCategoryDto: CreateCategoryDto, @User() user: any) {
+    const category = this.categoryFactoryService.createCategory(
+      createCategoryDto,
+      user,
+    );
+    const createdCategory = await this.categoryService.create(category);
+    return {
+      message:"Category created successfully",
+      success:true,
+      data:createdCategory
+    }
   }
 
   @Get()
@@ -23,7 +49,10 @@ export class CategoryController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCategoryDto: UpdateCategoryDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateCategoryDto: UpdateCategoryDto,
+  ) {
     return this.categoryService.update(+id, updateCategoryDto);
   }
 

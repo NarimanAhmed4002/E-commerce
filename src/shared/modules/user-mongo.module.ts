@@ -9,6 +9,7 @@ import {
   SellerRepository,
   sellerSchema,
   User,
+  UserRepository,
   userSchema,
 } from '@models/index';
 import { Module } from '@nestjs/common';
@@ -28,7 +29,17 @@ import { MongooseModule } from '@nestjs/mongoose';
       },
     ]),
   ],
-  providers: [SellerRepository, AdminRepository, CustomerRepository],
-  exports: [SellerRepository, AdminRepository, CustomerRepository],
+  providers: [
+    SellerRepository,
+    AdminRepository,
+    CustomerRepository,
+    UserRepository,
+  ],
+  exports: [
+    SellerRepository,
+    AdminRepository,
+    CustomerRepository,
+    UserRepository,
+  ],
 })
 export class UserMongoModule {}
